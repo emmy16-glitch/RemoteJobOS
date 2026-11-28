@@ -1,0 +1,22 @@
+-- ETHGlobal Agentic Markets — agent ledger (outline, NOT applied).
+-- Next migration number after 0025 in main. Review against
+-- existing migrations before applying. Do not apply until Dec 3.
+--
+-- create table if not exists public.agent_market_ledger (
+--   id uuid primary key default gen_random_uuid(),
+--   job_id text not null,
+--   application_id text not null,
+--   agent_ens_name text not null,
+--   agent_wallet_address text not null,
+--   swap_tx_hash text,
+--   swap_from_token text,
+--   swap_to_token text,
+--   swap_amount text,
+--   status text not null default 'pending'
+--     check (status in ('pending', 'settled', 'failed')),
+--   created_at timestamptz not null default now()
+-- );
+-- create index if not exists agent_market_ledger_application_idx
+--   on public.agent_market_ledger (application_id);
+-- create index if not exists agent_market_ledger_agent_idx
+--   on public.agent_market_ledger (agent_ens_name);
